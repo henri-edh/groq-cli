@@ -13,16 +13,41 @@ def main():
     """
     Main function to handle user queries and commands.
     """
+    load_environment_variables()
     groq = GroqProvider()
     web_tool = WebTool(num_results=5, max_tokens=4096)
+    query = get_user_query()
+    process_query(groq, web_tool, query)
+
+def load_environment_variables():
+    """
+    Load environment variables from a .env file.
+    """
+    load_dotenv()
+    if 'GROQ_API_KEY' not in os.environ:
+        print("Error: GROQ_API_KEY not found in environment variables.")
+        sys.exit(1)
+
+def get_user_query():
+    """
+    Get the user query from command line arguments or prompt.
     
+    Returns:
+        str: The user query.
+    """
     if len(sys.argv) < 2:
-        query = input("Enter your query: ")
-    else:
-        query = ' '.join(sys.argv[1:])
+        return input("Enter your query: ").strip().replace(', ', '')
+    return ' '.join(sys.argv[1:]).strip().replace(', ', '')
 
-    query = query.strip().replace(', ', '')
-
+def process_query(groq, web_tool, query):
+    """
+    Process the user query.
+    
+    Args:
+        groq (GroqProvider): The GroqProvider instance.
+        web_tool (WebTool): The WebTool instance.
+        query (str): The user query.
+    """
     if query.lower().startswith("run ") or query.startswith("!!"):
         handle_run_command(groq, query)
     else:
