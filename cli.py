@@ -9,15 +9,7 @@ from pocketgroq import GroqProvider
 from pocketgroq.web_tool import WebTool, log_debug
 
 
-def main():
-    """
-    Main function to handle user queries and commands.
-    """
-    load_environment_variables()
-    groq = GroqProvider()
-    web_tool = WebTool(num_results=5, max_tokens=4096)
-    query = get_user_query()
-    process_query(groq, web_tool, query)
+from main import main
 
 def load_environment_variables():
     """
